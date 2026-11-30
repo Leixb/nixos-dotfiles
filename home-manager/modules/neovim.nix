@@ -85,7 +85,7 @@ in
       nodejs
 
       actionlint
-      hadolint
+      # hadolint # broken in nixpkgs unstable as of 30/11/2026
       shellcheck
       stylua
       vale
