@@ -254,6 +254,7 @@
         nixfmt = {
           command = [
             (lib.getExe pkgs.nixfmt-tree)
+            "--quiet"
             "--stdin"
             "$path"
             "--tree-root"
