@@ -109,6 +109,7 @@
 
       revsets = {
         bookmark-advance-to = "closest_pushable(@)";
+        git-sign-on-push = "~signed() & mine()";
       };
 
       revset-aliases = {
@@ -202,7 +203,6 @@
       merge-tools.meld.program = lib.getExe pkgs.meld;
       merge-tools.meld-3.program = lib.getExe pkgs.meld;
 
-      git.sign-on-push = true;
       signing = {
         behavior = "drop";
         backend = "ssh";
