@@ -8,9 +8,10 @@
 let
   inbox_query = "tag:inbox AND (NOT tag:gmail OR tag:security) AND NOT tag:lists/comite-empresa";
 
-  pimsync = pkgs.pimsync.overrideAttrs (oldAttrs: {
-    patches = (oldAttrs.patches or [ ]) ++ [ ./timeout-pimsync.patch ];
-  });
+  inherit (pkgs) pimsync;
+  # pimsync = pkgs.pimsync.overrideAttrs (oldAttrs: {
+    # patches = (oldAttrs.patches or [ ]) ++ [ ./timeout-pimsync.patch ];
+  # });
 in
 {
   programs.neomutt = {
@@ -714,7 +715,7 @@ in
       ];
     };
     pimsync = {
-      enable = true;
+      enable = false;
       extraRemoteStorageDirectives = [
         {
           name = "discovery";
